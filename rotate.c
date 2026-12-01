@@ -6,18 +6,18 @@
 /*   By: hui-tinl <hui-tinl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:13:32 by hui-tinl          #+#    #+#             */
-/*   Updated: 2026/11/26 16:13:47 by hui-tinl         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:32:38 by hui-tinl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ra(t_data *data, t_stats *stats, int print)
+void	ra(t_data *data, t_stacks *stacks, int print)
 {
 	int	temp;
 	int	i;
 
-	if (data-> size_a < 2) // guard check if got enough elements to swap
+	if (data-> size_a < 2) // guard check if got enough elements to swap // stop subsquent swaps as integers in the stack eventually clears out
 		return ;
 	temp = data->a[0]; // store the first element in a temporary variable
 	i = 0;
@@ -27,14 +27,14 @@ void	ra(t_data *data, t_stats *stats, int print)
 		i++;
 	}
 	data->a[data->size_a - 1] = temp;
-	if (stats)
-		stats->ra++;
+	if (stacks)
+		stacks->ra++;
 	if (print)
 		write(1, "ra\n", 3);
 	//ft_putstr_fd("ra", 1);
 }
 
-void	rb(t_data *data, t_stats *stats, int print)
+void	rb(t_data *data, t_stacks *stacks, int print)
 {
 	int	temp;
 	int	i;
@@ -49,25 +49,25 @@ void	rb(t_data *data, t_stats *stats, int print)
 		i++;
 	}
 	s->b[size_b - 1] = temp;
-	if (stats)
-		stats->rb++;
+	if (stacks)
+		stacks->rb++;
 	if (print)
 	write(1, "rb\n", 3);
 	//ft_putstr_fd("rb", 1);
 }
 
-void	rr(t_data *s, t_stats *stats)
+void	rr(t_data *s, t_stacks *stacks, int print)
 {
 	ra(s, NULL, 0);
 	rb(s, NULL, 0);
-	if (stats)
-		stats->rr++;
+	if (stacks)
+		stacks->rr++;
 	if (print)
 	write(1, "rr\n", 3);
 	//ft_putstr_fd("rr", 1);
 }
 
-void	rra(t_data *data, t_stats *stats, int print)
+void	rra(t_data *data, t_stacks *stacks, int print)
 {
 	int	temp;
 	int	i;
@@ -82,14 +82,14 @@ void	rra(t_data *data, t_stats *stats, int print)
 		i--;
 	}
 	data->a[0] = temp;
-	if (stats)
-		stats->rra++;
+	if (stacks)
+		stacks->rra++;
 	if (print)
 	write(1, "rra\n", 4);
 	//ft_putstr_fd("rra", 1);
 }
 
-void	rrb(t_data *data, t_stats *stats, int print)
+void	rrb(t_data *data, t_stacks *stacks, int print)
 {
 	int	temp;
 	int	i;
@@ -104,19 +104,19 @@ void	rrb(t_data *data, t_stats *stats, int print)
 		i--;
 	}
 	data->b[0] = temp;
-	if (stats)
-		stats->rrb++;
+	if (stacks)
+		stacks->rrb++;
 	if (print)
 	write(1, "rrb\n", 4);
 	//ft_putstr_fd("rrb", 1);
 }
 
-void	rrr(t_data *data, t_stats *stats, int print)
+void	rrr(t_data *data, t_stacks *stacks, int print)
 {
 	rra(data, NULL, 0);
 	rrb(data, NULL, 0);
-	if (stats)
-		stats->rrr++;
+	if (stacks)
+		stacks->rrr++;
 	if (print)
 	write(1, "rrr\n", 5);
 	//ft_putstr_fd("rrr", 1);

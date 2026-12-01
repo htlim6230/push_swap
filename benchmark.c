@@ -6,7 +6,7 @@
 /*   By: hui-tinl <hui-tinl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:27:00 by hui-tinl          #+#    #+#             */
-/*   Updated: 2026/11/30 16:31:49 by hui-tinl         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:25:15 by hui-tinl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ int	print_ops(t_stacks *stack)
 
 void	benchmark(t_data *data, t_stacks *stack, int disorder, char *strategy)
 {
-	ft_printf ("[benchmark] disorder: %d\n", disorder);
+	ft_printf ("[benchmark] disorder: %d\n", compute_disorder(data, data->size));
 	ft_printf ("[bench] strategy: %s\n", strategy);
 	ft_printf ("[bench] total_ops: %d\n", print_ops (stack));
 	ft_printf ("[bench] sa: %d ", stack->sa);
