@@ -6,19 +6,12 @@
 /*   By: hui-tinl <hui-tinl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:56:08 by hui-tinl          #+#    #+#             */
-/*   Updated: 2026/11/26 16:14:01 by hui-tinl         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:15:32 by hui-tinl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-typedef	struct s_data
-{
-	int	*a;
-	int	*b;
-	int	size_a;
-	int	size_b;
-}	t_data;
 
 /* Helper: Find the array index of the element with a specific rank */
 static int	get_pos_by_index(int *data, int size, int target_idx)
@@ -53,7 +46,7 @@ void	push_chunks_to_b(t_data *data, int num_chunks)
 		{
 			pb(data);
             /* Butterfly optimization: rotate B if in the lower half of the chunk */
-			if (data->b[0] < current_limit - (chunk_size / 2))
+			if (data->b[0] < current_limit - (chunk_size / 2)) //how to justify this condition
 				rb(data);
 			pushed++;
 		}

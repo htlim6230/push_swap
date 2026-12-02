@@ -6,7 +6,7 @@
 /*   By: hui-tinl <hui-tinl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:13:32 by hui-tinl          #+#    #+#             */
-/*   Updated: 2026/12/01 18:32:38 by hui-tinl         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:40:52 by hui-tinl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,14 +41,14 @@ void	rb(t_data *data, t_stacks *stacks, int print)
 
 	if (data-> size_b < 2)
 		return ;
-	temp = s->b[0];
+	temp = data->b[0];
 	i = 0;
-	while (i < (s->size_b - 1))
+	while (i < (data->size_b - 1))
 	{
-		s->b[i] = s->b[i + 1];
+		data->b[i] = data->b[i + 1];
 		i++;
 	}
-	s->b[size_b - 1] = temp;
+	data->b[data->size_b - 1] = temp;
 	if (stacks)
 		stacks->rb++;
 	if (print)
