@@ -66,32 +66,7 @@ void	pa(t_data *data, t_stacks *stacks, int print)
 		write(1, "pa\n", 3);
 }
 
-void	pa(t_data *data, t_stacks *stacks, int print)
-{
-	int	i;
 
-	if (data->size_b == 0)
-		return ;
-	i = data->size_a - 1;
-	while (i >= 0)
-	{
-		data->a[i + 1] = data->a[i];
-		i--;
-	}
-	data->a[0] = data->b[0];
-	i = 0;
-	while (i < data->size_b - 1)
-	{
-		data->b[i] = data->b[i + 1];
-		i++;
-	}
-	data->size_b--;
-	data->size_a++;
-	if (stacks)
-		stacks->sa++;
-	if (print)
-		write(1, "pa\n", 3);
-}
 
 void	sa(t_data *data, t_stacks *stacks, int print)
 {
