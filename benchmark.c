@@ -49,7 +49,7 @@ int	print_ops(t_stacks *stack)
 		+ stack->rrr);
 }
 
-void	benchmark(t_data *data, t_stacks *stack, int disorder, char *strategy)
+void	benchmark(t_data *data, t_stacks *stack, t_stacks disorder, char *strategy)
 {
 	ft_printf ("[benchmark] disorder: %d\n", compute_disorder(data, data->size));
 	ft_printf ("[bench] strategy: %s\n", strategy);

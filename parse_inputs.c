@@ -17,30 +17,59 @@ int	check_flags(t_data *data, int argc, char **argv)
 {
 	if (ft_strncmp(argv[1], "--simple", 8) == 0)
 	{
-		data->simple = 1;
+		data->strategy = 1;
 		return (1);
 	}
 	else if (ft_strncmp(argv[1], "--medium", 8) == 0)
 	{
-		data->medium = 1;
+		data->strategy = 2;
 		return (1); // Flag found, return 1 to indicate that the first argument is a flag
 	}
 	else if (ft_strncmp(argv[1], "--complex", 9) == 0)
 	{
-		data->complex = 1;
+		data->strategy = 3;
 		return (1); // Flag found, return 1 to indicate that the first argument is a flag
 	}
 	else if (ft_strncmp(argv[1], "--adaptive", 10) == 0)
 	{
-		data->adaptive = 1;
+		data->strategy = 4;
 		return (1);
 	}
-	else if (ft_strncmp(argv[1], "-a", 2) == 0)
+	else if (ft_strncmp(argv[1], "-bench", 8) == 0)
 	{
-		data->adaptive = 1;
+		data->bench = 4;
 		return (1); // Flag found, return 1 to indicate that the first argument is a flag
 	}
-	return (0); // No flag found
+	if (data->strategy == 0)
+		data->strategy = 4;
+}
+
+void	strategy_algorithm (t_data *data)
+{
+	double disorder;
+	int	strat;
+
+	disorder = compute_disorder(&data->a);
+	strat = data->data.strategy;
+	if (strat == 4)
+	{
+		if (data->a.size <= 25)
+			strat = 1;
+		else if ((disorder < 0.2) && (data->a.size <= 200 || disorder < 0.1))
+			strat = 1;
+		else if (disorder < 0.5)
+			strat = 2;
+		else
+			strat = 3;
+	}
+	if (strat == 1)
+		sort_simple(&data->a);
+	else if (strat == 2)
+		sort_medium(&data->a);
+	else if (strat == 3)
+		sort_complex(&data->a);
+	if (data->args.bench == 1)
+		print_bench(disorder, &data->stacks, data->data.strategy == 4, strat);
 }
 
 void	check_errors(t_data *data, int i, int j)

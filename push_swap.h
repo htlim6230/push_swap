@@ -19,9 +19,11 @@ typedef struct s_data
 	int	*b;
 	int	size_a;
 	int	size_b;
+	int	bench;
+	int	strategy;
 }	t_data;
 
-typedef struct s_stats
+typedef struct s_stacks
 
 {
 	int	sa;
@@ -35,4 +37,4 @@ typedef struct s_stats
 	int	rra;
 	int	rrb;
 	int	rrr;
-}	t_stats;
+}	t_stacks;
